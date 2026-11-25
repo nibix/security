@@ -27,7 +27,7 @@ import org.opensearch.index.query.QueryBuilder;
 import org.opensearch.security.privileges.PrivilegesEvaluationContext;
 import org.opensearch.security.privileges.PrivilegesEvaluationException;
 
-/** Supplies the effective Security DLS restrictions to logical query planners. */
+/** Supplies effective Security document-level and field-masking policies for read requests. */
 public final class ReadAccessPolicyProviderImpl implements ReadAccessPolicyProvider {
 
     private final DlsFlsBaseContext baseContext;
