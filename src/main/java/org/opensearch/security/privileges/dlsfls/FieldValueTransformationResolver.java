@@ -11,9 +11,9 @@
 
 package org.opensearch.security.privileges.dlsfls;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import org.opensearch.OpenSearchSecurityException;
 import org.opensearch.action.support.FieldValueTransformationPolicy;
@@ -46,7 +46,7 @@ public final class FieldValueTransformationResolver {
                 }
 
                 @Override
-                public Map<String, FieldValueTransformation> resolve(Collection<String> mappedLeafFields) {
+                public Map<String, FieldValueTransformation> resolve(Set<String> mappedLeafFields) {
                     Map<String, FieldValueTransformation> resolved = new HashMap<>();
                     for (String field : mappedLeafFields) {
                         FieldMasking.FieldMaskingRule.Field transformation = rule.get(field);

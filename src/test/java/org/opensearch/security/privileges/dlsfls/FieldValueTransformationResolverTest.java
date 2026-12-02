@@ -14,6 +14,7 @@ package org.opensearch.security.privileges.dlsfls;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.junit.Test;
 import org.bouncycastle.util.encoders.Hex;
@@ -101,7 +102,7 @@ public class FieldValueTransformationResolverTest {
         assertThat(((FieldValueTransformation.Hash) transformation).algorithm(), is(FieldValueTransformation.HashAlgorithm.SHA_256));
         assertThat(policy.resolve("visible").isPresent(), is(false));
         when(baseContext.getPrivilegesEvaluationContext()).thenReturn(null);
-        Map<String, FieldValueTransformation> bulk = policy.resolve(List.of("visible", "secret", "visible"));
+        Map<String, FieldValueTransformation> bulk = policy.resolve(Set.of("visible", "secret"));
         assertThat(bulk.size(), is(2));
         assertThat(bulk.get("visible"), is(FieldValueTransformation.none()));
         assertThat(bulk.get("secret"), instanceOf(FieldValueTransformation.Hash.class));
@@ -115,7 +116,7 @@ public class FieldValueTransformationResolverTest {
         FieldValueTransformationPolicy policy = new FieldValueTransformationResolver(baseContext).forIndex("logs");
         assertThat(policy.resolve("secret").isPresent(), is(false));
         assertThat(
-            policy.resolve(List.of("visible", "secret")),
+            policy.resolve(Set.of("visible", "secret")),
             is(Map.of("visible", FieldValueTransformation.none(), "secret", FieldValueTransformation.none()))
         );
     }
